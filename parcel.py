@@ -34,7 +34,13 @@ class Parcel:
         ValueError: tracking_id and owner must be nonempty strings
         """
         # TODO: validate inputs; initialize _tracking_id, _owner, _collected.
-        raise NotImplementedError('TODO: Parcel.__init__')
+        self._tracking_id = tracking_id.strip()
+        self._owner = owner.strip()
+        self._collected = []
+        if self._tracking_id == '':
+            raise ValueError('tracking_id and owner must be nonempty strings')
+        elif self._owner == '':
+            raise ValueError('tracking_id and owner must be nonempty strings')
 
     @property
     def tracking_id(self) -> str:
@@ -43,8 +49,8 @@ class Parcel:
         >>> Parcel(' PK-2 ', 'Nok').tracking_id
         'PK-2'
         """
-        # TODO
-        raise NotImplementedError('TODO: Parcel.tracking_id')
+        self._tracking_id = str(self._tracking_id)
+        return self._tracking_id
 
     @property
     def owner(self) -> str:
@@ -54,7 +60,7 @@ class Parcel:
         'Nok'
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.owner')
+        return str(self._owner)
 
     @property
     def collected(self) -> bool:
@@ -68,7 +74,9 @@ class Parcel:
         True
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.collected')
+        if self.mark_collected == True:
+            return True
+        return False
 
     def mark_collected(self) -> None:
         """Change pending to collected; reject a second collection.
@@ -83,7 +91,8 @@ class Parcel:
         ValueError: parcel already collected
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.mark_collected')
+        if self.collected == True:
+            raise ValueError('parcel already collected')
 
     def __str__(self) -> str:
         """Friendly display: '<id> | <owner> | pending/collected'.
@@ -96,4 +105,8 @@ class Parcel:
         'PK-2 | Nok | collected'
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.__str__')
+        if self.mark_collected() == True:
+            p_c = 'collected'
+        else: 
+            p_c = 'pending'
+        return f'{self._tracking_id} | {self._owner} | {p_c}'
